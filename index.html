@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Nana ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe5ef, #f6c4d9, #fff0f5);
+  color: #a34c70;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 35px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #b66c89;
+}
+
+h1 {
+  font-size: 35px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.advance {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #bd537d;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.birthday-title {
+  color: #bd537d;
+  font-size: 25px;
+  font-style: italic;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.birthday-subtitle {
+  font-size: 14px;
+  color: #a34c70;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.time-box {
+  background: #fff8fa;
+  border: 1px solid #edb3ca;
+  border-radius: 12px;
+  padding: 12px 7px;
+  min-width: 65px;
+  box-shadow: 0 5px 15px #b6538020;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 24px;
+  color: #bd537d;
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.birthday-date {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #bd537d;
+}
+
+.day {
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* GIFT BOX */
+
+.gift {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  margin: 65px auto 35px;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 15px #9f456944);
+  transition: transform .4s;
+}
+
+.gift:hover {
+  transform: translateY(-7px) scale(1.04);
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 200px;
+  height: 125px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f3a4c0, #d95e91);
+  box-shadow: inset -10px 0 15px #9e396233;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  left: 80px;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(90deg, #ffe7c4, #fff3d9, #f2d5a6);
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 10px;
+  background: #f8c2d5;
+}
+
+.lid {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  left: -10px;
+  width: 220px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f8b4cc, #d85e91);
+  transition: transform 1s ease;
+}
+
+.lid::before {
+  content: "";
+  position: absolute;
+  left: 90px;
+  width: 40px;
+  height: 100%;
+  background: #fff0d3;
+}
+
+.bow {
+  position: absolute;
+  z-index: 4;
+  top: -20px;
+  left: 76px;
+  font-size: 48px;
+  transition: transform 1s;
+}
+
+.gift.open .lid {
+  transform: translateY(-115px) rotate(-18deg);
+}
+
+.gift.open .bow {
+  transform: translateY(-115px) rotate(-18deg);
+}
+
+/* BUTTON */
+
+button {
+  border: none;
+  background: linear-gradient(135deg, #d96896, #ae426f);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px #b6538050;
+  font-family: Georgia, serif;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* LOVE LETTER */
+
+.message {
+  display: none;
+  margin: 30px auto;
+  padding: 28px 22px;
+  max-width: 390px;
+  background: linear-gradient(145deg, #fffafa, #fff0f5);
+  border: 1px solid #edb3ca;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px #a84b7025;
+  line-height: 1.9;
+}
+
+.message.show {
+  display: block;
+  animation: reveal 1.2s ease;
+}
+
+.message h2 {
+  color: #c0527f;
+  font-weight: normal;
+  font-style: italic;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #d75c91;
+  pointer-events: none;
+  animation: floatUp 6s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b36a86;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+
+  <h1>For My Nana ❤️</h1>
+
+  <p class="advance">
+    🎀 A LITTLE EARLY BIRTHDAY SURPRISE 🎀
+  </p>
+
+  <h2 class="birthday-title">
+    Advance Happy Birthday, Nana! ❤️
+  </h2>
+
+  <p class="birthday-subtitle">
+    Your special day is getting closer...
+  </p>
+
+  <div id="countdown" class="countdown"></div>
+
+  <p class="birthday-date">
+    🎂 4 JANUARY 2027 🎂
+  </p>
+
+  <p class="day" id="day">DAY 01 · 30</p>
+
+  <div class="gift" id="gift" onclick="openGift()">
+    <div class="lid"></div>
+    <div class="bow">🎀</div>
+    <div class="box"></div>
+  </div>
+
+  <button id="openBtn" onclick="openGift()">
+    Open Your Gift 💌
+  </button>
+
+  <div class="message" id="message">
+
+    <h2 id="greeting">Hey Nana! 💗</h2>
+
+    <p id="letter"></p>
+
+    <p>
+      With lots of love,<br>
+      <b>Your Sujatha</b> 🌷
+    </p>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE ♡
+  </div>
+
+</div>
+
+<script>
+
+// 30 DAYS OF SURPRISES
+
+const surprises = [
+
+["A Little Surprise 💗",
+`Nanaaa! Surpriseee! 🥹
+
+Next 30 days neekosam oka little happiness pampistha.
+
+Every day oka small reminder that you are special to me. ❤️`],
+
+["Why You Are Special 🌷",
+`Nuvvu na life lo chala special Nana.
+
+Nee presence, nee words, nee care… everything means a lot to me. 💗`],
+
+["My Favourite Person 🥰",
+`Entha mandi unna, na favourite person matram nuvve Nana!
+
+You have a special place in my heart. ❤️`],
+
+["A Little Smile 😊",
+`Nana, ee message chadivaka oka cute smile ivvu!
+
+Because your happiness is one of my favourite things. 🌸`],
+
+["My Happy Place 💕",
+`Netho matladithe entha busy day aina peaceful ga anipisthundhi.
+
+You feel like my happy place, Nana. ❤️`],
+
+["Five Little Things 💗",
+`1. Your smile
+2. Your care
+3. Your way of talking
+4. Your presence
+5. Just YOU!
+
+I love these little things about you. 🥹`],
+
+["A Sweet Feeling 🌷",
+`Nuvvu na life lo undadam oka beautiful feeling Nana.
+
+Words lo cheppaleni happiness konni untayi kada… that's you. ❤️`],
+
+["My Favourite Notification 📱",
+`Phone lo nee notification vachinappudu automatic ga smile vasthundhi.
+
+It's always special to hear from you, Nana! 💌`],
+
+["A Little Thank You 💗",
+`Na life lo part ayinandhuku thank you Nana.
+
+For your time, care and all those little moments. ❤️`],
+
+["You Make Me Smile 🥰",
+`Sometimes oka small message chaalu na mood better avvadaniki.
+
+And most of the time, that message is from you. 🌸`],
+
+["Our Little World 💕",
+`Mana iddari madhya unna little moments anni naaku special.
+
+Every little conversation has its own place in my heart. ❤️`],
+
+["A Special Memory 🌷",
+`Mana beautiful memories gurthosthe face meedha smile automatic ga vasthundhi.
+
+I hope we create many more happy moments together. 🥹`],
+
+["If I Could Tell You 💌",
+`Nana, nuvvu anukunnadanikanna chala special.
+
+Never forget how much you are appreciated and loved. ❤️`],
+
+["One Little Promise 💗",
+`Oka promise Nana…
+
+Mana madhya honesty, understanding and respect eppudu important ga unchukundham. 🌸`],
+
+["My Favourite Hello 🥰",
+`Enni conversations jarigina, nee tho matladatam eppudu special gane untundhi.
+
+I never get tired of our little talks. ❤️`],
+
+["A Thousand Smiles 🌷",
+`Nuvvu happy ga undali, nee dreams fulfil avvali ani korukuntunna.
+
+You deserve so many beautiful moments, Nana! 💗`],
+
+["A Little Appreciation 💌",
+`Nuvvu chese chinna chinna efforts kuda naaku kanipisthayi.
+
+Thank you for being you. ❤️`],
+
+["My Favourite Thought 🥹",
+`Random ga nee gurinchi alochinchinappudu kuda smile vasthundhi.
+
+That's how special you are to me. 💕`],
+
+["More Memories Ahead 🌸",
+`Inka chala beautiful memories create chesukovali.
+
+More laughs, more stories and more happy moments together. ❤️`],
+
+["A Heartfelt Note 💗",
+`Nana, perfect moments kanna genuine feelings important.
+
+Mana bond always understanding and happiness tho undalani korukuntunna. 🥹`],
+
+["You Matter 🌷",
+`Nee feelings important. Nee dreams important. Nee happiness important.
+
+And I hope you always remember that. ❤️`],
+
+["A Little Hug in Words 💌",
+`Ippudu neeku oka big virtual hug pampisthunna Nana! 🤗
+
+Take care of yourself and keep smiling. 💗`],
+
+["My Best Wish 🌸",
+`Nee life lo success, happiness and peace eppudu undali.
+
+I'll always wish beautiful things for you. ❤️`],
+
+["A Little Countdown 🎀",
+`Nanaaa! Our little countdown is getting closer!
+
+Hope these small surprises are making you smile. 🥹`],
+
+["One More Reason 💕",
+`Ninnu special ga feel cheyinchadaniki oka reason avasaram ledhu.
+
+You are special just the way you are. ❤️`],
+
+["Birthday Countdown 🎂",
+`Your special day is almost here!
+
+I hope this new year of your life brings endless happiness. 🌷`],
+
+["Something Special Is Coming 🎁",
+`Nana, nee birthday kosam oka little surprise ready avuthundhi.
+
+Just wait and keep smiling! 💗`],
+
+["Three Days To Go! 🥹",
+`Your special day is almost here!
+
+I wish I could fill your day with a thousand smiles. ❤️`],
+
+["Almost Your Day 🎀",
+`Nana, nee birthday eve almost vachhesindhi!
+
+I have one more special message waiting for you. 💌`],
+
+["Happy Birthday Nana! 🎂",
+`HAPPIEST BIRTHDAY, MY NANA! ❤️
+
+Nee life lo happiness, success, good health and beautiful memories ninduga undali.
+
+Thank you for being such a special part of my life.
+
+Keep smiling, keep dreaming and always be happy.
+
+With all my love,
+Your Sujatha! 💗🌷`]
+
+];
+
+// SELECT DAY FROM URL
+
+const params = new URLSearchParams(window.location.search);
+
+let day = Number(params.get("day")) || 1;
+
+if (day < 1 || day > 30 || !Number.isInteger(day)) {
+  day = 1;
+}
+
+const surprise = surprises[day - 1];
+
+document.getElementById("day").textContent =
+  `DAY ${String(day).padStart(2, "0")} · 30`;
+
+document.getElementById("greeting").textContent =
+  surprise[0];
+
+document.getElementById("letter").innerHTML =
+  surprise[1].replace(/\n/g, "<br>");
+
+// BIRTHDAY COUNTDOWN
+
+function updateCountdown() {
+
+  const birthday = new Date("2027-01-04T00:00:00");
+  const now = new Date();
+
+  const difference = birthday - now;
+
+  const countdown = document.getElementById("countdown");
+
+  if (difference <= 0) {
+    countdown.innerHTML =
+      "<h2>HAPPY BIRTHDAY NANA! 🎂❤️</h2>";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference / 3600000) % 24);
+  const minutes = Math.floor((difference / 60000) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  countdown.innerHTML = `
+    <div class="time-box">
+      <strong>${days}</strong>
+      <span>DAYS</span>
+    </div>
+
+    <div class="time-box">
+      <strong>${hours}</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="time-box">
+      <strong>${minutes}</strong>
+      <span>MINS</span>
+    </div>
+
+    <div class="time-box">
+      <strong>${seconds}</strong>
+      <span>SECS</span>
+    </div>
+  `;
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+// OPEN GIFT
+
+let opened = false;
+
+function openGift() {
+
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("gift").classList.add("open");
+
+  document.getElementById("openBtn").style.display = "none";
+
+  setTimeout(() => {
+
+    document.getElementById("message").classList.add("show");
+
+    document.getElementById("message").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }, 650);
+
+  for (let i = 0; i < 18; i++) {
+    setTimeout(createHeart, i * 150);
+  }
+}
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+</script>
+
+</body>
+</html>
+
